@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>A Little Note for You, My Love!</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Put your background image file named `background.jpg` into the same folder as this file.
+       The variable is used below as a CSS background layer. */
+    --bg-url: url("./background.jpg");
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+
+  /* Background: your photo + soft gradient veil for readability */
+  body{
+    font-family:'Poppins',sans-serif;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background-image:
+      linear-gradient(180deg, rgba(255,229,236,0.85), rgba(255,179,217,0.75)),
+      var(--bg-url);
+    background-size: cover, cover;
+    background-position: center, center;
+    overflow:hidden;
+    position:relative;
+  }
+
+  /* Page fade-out used for smooth redirect animation */
+  body.fade-out{
+    transition:opacity .45s ease, transform .45s ease;
+    opacity:0;
+    transform:scale(.98) translateY(-8px);
+  }
+
+  /* floating decor (clouds/stars) kept, toned down */
+  .background-elements{position:fixed;inset:0;pointer-events:none;z-index:1}
+  .cloud{position:absolute;background:rgba(255,255,255,0.6);border-radius:100px;animation:float 20s infinite ease-in-out;z-index:2}
+  .cloud:before,.cloud:after{content:'';position:absolute;background:rgba(255,255,255,0.6);border-radius:100px}
+  .cloud-1{width:120px;height:44px;top:8%;left:6%}
+  .cloud-1:before{width:56px;height:44px;top:-20px;left:10px}
+  .cloud-1:after{width:66px;height:32px;top:-10px;right:10px}
+  .cloud-2{width:150px;height:58px;top:62%;right:5%}
+  .cloud-2:before{width:76px;height:58px;top:-26px;left:16px}
+  .cloud-2:after{width:86px;height:42px;top:-14px;right:16px}
+  .cloud-3{width:96px;height:40px;bottom:12%;left:5%}
+  .cloud-3:before{width:48px;height:40px;top:-16px;left:10px}
+  .cloud-3:after{width:58px;height:28px;top:-10px;right:10px}
+
+  @keyframes float{
+    0%,100%{transform:translateY(0) translateX(0)}
+    25%{transform:translateY(-16px) translateX(8px)}
+    50%{transform:translateY(-8px) translateX(-8px)}
+    75%{transform:translateY(-12px) translateX(4px)}
+  }
+  .star{position:absolute;width:3px;height:3px;background:#FFD700;border-radius:50%;animation:twinkle 3s infinite;z-index:2}
+  @keyframes twinkle{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:1;transform:scale(1.5)}}
+
+  .container{
+    position:relative;z-index:10;width:95%;max-width:960px;padding:32px;animation:fadeIn .8s ease-out;
+  }
+  @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+  /* The centered card */
+  .card{
+    position:relative;        /* so the sticker can overlap this corner */
+    background:rgba(255,255,255,0.96);
+    border-radius:20px;
+    padding:48px 40px; /* increased padding for more breathing room */
+    box-shadow:0 20px 50px rgba(255,105,180,0.22);
+    text-align:center;
+  }
+
+  /* Little “sticker” image at the top-right corner, overlapping */
+  .sticker{
+    position:absolute;
+    /* move the sticker further out for more breathing room */
+    top:-44px;               /* increased gap from card */
+    right:-36px;
+    width:96px;              /* tweak size to taste */
+    height:auto;
+    object-fit:contain;
+    transform:rotate(-6deg);
+    filter:drop-shadow(0 6px 14px rgba(0,0,0,0.18));
+    z-index:3;
+    pointer-events:none;     /* click-through */
+  }
+
+  /* Matching sticker placed under the bottom-left corner of the card */
+  .sticker-left{
+    /* move the left sticker further out for symmetry and spacing */
+    left:-36px;
+    right:auto;
+    top:auto;
+    bottom:-44px;           /* increased gap at bottom-left */
+    transform:rotate(6deg); /* mirror rotation for visual balance */
+  }
+
+  .header{
+    color:#1f122b;
+    font-size:2.3rem;
+    font-weight:700;
+    margin-bottom:18px;
+  }
+  .eyebrow{
+    font-weight:600;
+    color:#a06; 
+    font-size:.95rem;
+    margin-bottom:8px;
+  }
+  .message{
+    color:#5D4672;
+    font-size:1.05rem;
+    line-height:1.7;
+    margin:0 auto 28px auto;
+    max-width:56ch;
+    font-weight:300;
+  }
+
+  .link-like{
+    display:inline-block;
+    margin-bottom:16px;
+    color:#ff2d88;
+    text-decoration:underline;
+    text-underline-offset:3px;
+  }
+
+  .button-group{
+    display:flex;gap:20px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:18px;
+  }
+  .btn{
+    padding:14px 32px;border:none;border-radius:999px;font-family:'Poppins',sans-serif;
+    font-size:1rem;font-weight:600;cursor:pointer;transition:all .25s ease;box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  }
+  .btn-primary{background:linear-gradient(135deg,#FF69B4 0%,#FF1493 100%);color:#fff}
+  .btn-primary:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 30px rgba(255,105,180,0.28)}
+  .btn-secondary{background:linear-gradient(135deg,#DDA0DD 0%,#BA55D3 100%);color:#fff}
+  .btn-secondary:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 30px rgba(186,85,211,0.24)}
+
+  .footer{margin-top:20px;color:#FF69B4;font-size:1rem;font-weight:600}
+
+
+  /* Hearts & confetti unchanged */
+  .heart{position:fixed;font-size:30px;animation:floatHeart 3s ease-in forwards;pointer-events:none;z-index:1000}
+  @keyframes floatHeart{0%{opacity:1;transform:translateY(0) scale(0)}50%{opacity:1;transform:translateY(-200px) scale(1)}100%{opacity:0;transform:translateY(-400px) scale(.5)}}
+  .confetti{position:fixed;width:10px;height:10px;pointer-events:none;z-index:1000;animation:confettiFall 3s ease-in forwards}
+  @keyframes confettiFall{0%{opacity:1;transform:translateY(0) rotate(0deg)}100%{opacity:0;transform:translateY(100vh) rotate(720deg)}}
+
+  /* Mobile tweaks */
+  @media (max-width:560px){
+    /* mobile spacing tweaks: keep elements comfortable without overflow */
+    .container{padding:20px}
+    .card{padding:34px 24px}
+    .header{font-size:1.7rem;margin-bottom:14px}
+    /* mobile: slightly larger offsets than before but constrained to avoid overlap */
+    .sticker{top:-28px;right:-20px;width:78px;transform:rotate(-5deg)}
+    .sticker-left{left:-20px;bottom:-24px;width:78px;transform:rotate(5deg)}
+    .btn{width:100%}
+  }
+
+  
+  
+  /* --- MOBILE REFINEMENT (replace your old 480px block with this) --- */
+@media (max-width: 480px){
+
+  /* prevent sideways scroll from stickers/clouds */
+  html, body { overflow-x: hidden; }
+
+  .container{
+    width: 100%;
+    max-width: 360px;          /* smaller card footprint */
+    padding: 10px;             /* tighter outer padding */
+    margin: 0 auto;
+  }
+
+  .card{
+    padding: 20px 16px 22px;   /* balanced inner spacing */
+    border-radius: 14px;
+    box-shadow: 0 12px 26px rgba(255,105,180,0.18);
+  }
+
+  .eyebrow{
+    font-size: .9rem;
+    margin-bottom: 6px;
+  }
+
+  .header{
+    font-size: clamp(1.28rem, 5.5vw, 1.55rem);
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .message{
+    font-size: clamp(.92rem, 3.6vw, 1rem);
+    line-height: 1.55;
+    margin-bottom: 16px;
+    max-width: 48ch;           /* comfortable line length */
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .link-like{
+    font-size: .95rem;
+    margin-bottom: 12px;
+  }
+
+  .button-group{
+    gap: 10px;
+    flex-direction: column;    /* easy thumb taps */
+    align-items: stretch;
+    justify-content: center;
+    margin-top: 12px;
+  }
+
+  .btn{
+    width: 100%;
+    padding: 12px 16px;
+    font-size: .95rem;
+    border-radius: 999px;
+  }
+
+  /* keep “sticker” vibe but stop it from crowding */
+  .sticker{
+    top: -20px;
+    right: -12px;
+    width: 60px;
+    transform: rotate(-5deg);
+  }
+  .sticker-left{
+    left: -12px;
+    bottom: -20px;
+    width: 58px;
+    transform: rotate(5deg);
+  }
+
+  /* soften background deco so text stays readable */
+  .cloud{ opacity: .35; }
+  .star{ opacity: .35; }
+}
+
+</style>
+</head>
+<body>
+  <div class="background-elements">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <!-- stars via JS -->
+  </div>
+
+  <div class="container">
+    <div class="card">
+  <!-- Top-right sticker image (your pic2.png) -->
+  <img class="sticker" src="./pic2.png" alt="sticker" />
+  <!-- Bottom-left matching sticker (placed under the left corner of the card) -->
+  <img class="sticker sticker-left" src="./pic1.png" alt="sticker-left" />
+
+      <div class="eyebrow">A Note for You 💗</div>
+      <h1 class="header"> Happy Birthday Nishu💖</h1>
+
+      <p class="message">
+        Happy Birthday to my favorite person! You make my world brighter with your smile, my days happier with your laughter, and my heart lighter just by being you. You’re not just my best friend—you’re my joy, my safe place, and a little bit of magic in my life. On your special day, I wish you endless happiness, love, and dreams that come true. Thank you for being the amazing, beautiful soul that you are—I’m so grateful for you, today and always. 💕🎂</p>
+
+      
+
+      <div class="button-group">
+        <button id="beginBtn" class="btn btn-primary" onclick="begin()">Click to Begin ✨</button>
+        <button class="btn btn-secondary" onclick="playVoiceMessage()">Play Voice Message 🎵</button>
+      </div>
+
+      <div class="footer">Made with 💖 for you.</div>
+    </div>
+  </div>
+
+<script>
+  // stars
+  (function createStars(){
+    const container=document.querySelector('.background-elements');
+    for(let i=0;i<30;i++){
+      const s=document.createElement('div');
+      s.className='star';
+      s.style.left=Math.random()*100+'%';
+      s.style.top=Math.random()*100+'%';
+      s.style.animationDelay=Math.random()*3+'s';
+      container.appendChild(s);
+    }
+  })();
+
+  function createHearts(){
+    const colors=['💖','💗','💕','💓','💝'];
+    for(let i=0;i<15;i++){
+      setTimeout(()=>{
+        const heart=document.createElement('div');
+        heart.className='heart';
+        heart.textContent=colors[Math.floor(Math.random()*colors.length)];
+        heart.style.left=Math.random()*window.innerWidth+'px';
+        heart.style.top=window.innerHeight+'px';
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),3000);
+      },i*90);
+    }
+    const confettiColors=['#FFB3D9','#FF69B4','#DDA0DD','#FFD700','#FFC9DE'];
+    for(let i=0;i<50;i++){
+      setTimeout(()=>{
+        const c=document.createElement('div');
+        c.className='confetti';
+        c.style.left=Math.random()*window.innerWidth+'px';
+        c.style.top='-20px';
+        c.style.backgroundColor=confettiColors[Math.floor(Math.random()*confettiColors.length)];
+        c.style.borderRadius=Math.random()>0.5?'50%':'0';
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(),3000);
+      },i*35);
+    }
+  }
+
+  function playVoiceMessage(){
+    alert(`🎵 Voice message:
+
+💕`);
+    createHearts();
+  }
+
+  /**
+   * begin()
+   * - play the hearts/confetti animation
+   * - disable the button to avoid duplicate clicks
+   * - trigger a smooth fade-out then navigate to `next.html`
+   * Assumption: target page is `next.html` in the same folder. Create that file if missing.
+   */
+  function begin(){
+    // run the fun animation
+    createHearts();
+
+    // disable the begin button to prevent additional clicks
+    const btn = document.getElementById('beginBtn');
+    if(btn){ btn.disabled = true; btn.style.opacity = '0.9'; }
+
+    // add fade-out class to body for a smooth transition
+    document.body.classList.add('fade-out');
+
+    // after the fade duration, redirect to the next page
+    // keep the timeout slightly longer than the CSS duration
+    setTimeout(()=>{
+      // Navigate to next.html; change if you want a different target
+      window.location.href = 'gallery.html';
+    }, 480);
+  }
+</script>
+</body>
+</html>

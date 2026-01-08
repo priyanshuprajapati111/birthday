@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Reasons You're the Best Sister | Bhai Dooj 2025</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: white;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.6;
+            /* animation removed */
+            animation: none !important;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            /* animation removed */
+            animation: none !important;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            background: linear-gradient(135deg, #ec4899, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            color: #9333ea;
+            font-weight: 500;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        @media (min-width: 768px) {
+            .card-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .card-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(168, 85, 247, 0.1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            /* animations/transitions disabled */
+            transition: none !important;
+            animation: none !important;
+            backdrop-filter: blur(10px);
+            /* keep a subtle solid border (optional) — remove if you want no border at all */
+            border: 2px solid rgba(0,0,0,0.03);
+            /* remove the two-layer gradient background that created the inner border effect */
+            background-image: none;
+        }
+
+        /* remove any hover transform / animated sheen */
+        .card:hover {
+            transform: none !important;
+            box-shadow: 0 8px 32px rgba(168, 85, 247, 0.1);
+        }
+
+        .card::before {
+            /* sheen disabled */
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: none;
+            transform: none;
+            transition: none !important;
+        }
+
+        /* Simplified icon styling: no gradient border, no animation */
+        .card-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 15px;
+            display: block;
+            border-radius: 12px;
+            object-fit: cover;
+            /* remove border/gradient/background that was creating inner border */
+            border: none;
+            background: transparent;
+            /* remove bounce animation */
+            animation: none !important;
+        }
+
+        .card-text {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            color: #701a75;
+            font-weight: 600;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-message {
+            text-align: center;
+            padding: 30px 20px;
+            /* animation removed */
+            animation: none !important;
+        }
+
+        .next-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #ec4899, #a855f7);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: none !important;
+            margin-top: 15px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+            animation: none !important;
+        }
+
+        .next-button:hover {
+            /* no hover transform */
+            transform: none !important;
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+        }
+
+        .final-message h2 {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            /* remove gradient animation — use a static color */
+            background: none;
+            -webkit-background-clip: initial;
+            -webkit-text-fill-color: initial;
+            color: #ec4899;
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: none !important;
+        }
+
+        .heart-emoji {
+            display: inline-block;
+            /* heartbeat disabled */
+            animation: none !important;
+            font-size: 1.2em;
+        }
+
+        /* disable any leftover keyframe animations globally for the main elements */
+        header, .card, .card-icon, .particle, .final-message, .next-button, .card-grid, h1, .subtitle {
+            animation: none !important;
+            transition: none !important;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+            .card-grid {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <header>
+            <h1>💖 To My Forever Best Friend 💖<span style="font-size: 1em;">🧸</span></h1>
+            <p class="subtitle">May this year bring you endless smiles, big dreams, and everything your heart quietly wishes for.” 🎂💖<span style="font-size: 1em;">🌈</span></p>
+        </header>
+
+        <div class="card-grid">
+            <div class="card">
+                <img src="./gif1.gif" alt="Playful kitty" class="card-icon">
+                <p class="card-text">Happy Birthday to the one who makes my bad days brighter and my good days unforgettable.</p>
+            </div>
+
+            <div class="card">
+                <img src="./gif2.gif" alt="Cool kitty" class="card-icon">
+                <p class="card-text">You’re not just my best friend, you’re my chosen family for life.</p>
+            </div>
+
+            <div class="card">
+                <img src="./gif3.gif" alt="Stylish kitty" class="card-icon">
+                <p class="card-text">Thank you for all the laughs, secrets, and memories we share—there are many more to come.</p>
+            </div>
+
+            <div class="card">
+                <img src="./gif4.gif" alt="Sweet kitty" class="card-icon">
+                <p class="card-text">Life feels easier and happier just because you’re in it.</p>
+            </div>
+
+            <div class="card">
+                <img src="./gif5.gif" alt="Festive kitty" class="card-icon">
+                <p class="card-text">May your birthday be as kind, beautiful, and amazing as your heart.</p>
+            </div>
+
+            <div class="card">
+                <img src="./gif6.gif" alt="Partner kitty" class="card-icon">
+                <p class="card-text">No matter where life takes us, you’ll always have a special place in my world.</p>
+            </div>
+        </div>
+
+        <div class="final-message">
+            <!-- <h2>My Forever Baby Girl <span class="heart-emoji">🧸�</span></h2> -->
+            <a href="letter.html" class="next-button">Let's See More Magic →</a>
+        </div>
+    </div>
+
+    <script>
+        // Create floating particles (static — no animation now)
+        const particlesContainer = document.getElementById('particles');
+        const particleEmojis = ['💖', '✨', '⭐', '💝', '🌸', '💫'];
+        
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.textContent = particleEmojis[Math.floor(Math.random() * particleEmojis.length)];
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Create 15 static particles (no animation)
+        for (let i = 0; i < 15; i++) {
+            createParticle();
+        }
+
+        // Touch interaction kept, but without animated transform (visual feedback minimal)
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.addEventListener('touchstart', function() {
+                /* no animation; we can optionally add a brief class if you want feedback */
+            });
+        });
+    </script>
+</body>
+</html>
